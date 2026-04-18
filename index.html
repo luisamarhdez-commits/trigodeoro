@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panadería El Trigo de Oro</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fdf5e6; margin: 0; padding: 20px; color: #5d4037; }
+        header { text-align: center; border-bottom: 2px solid #d4a373; padding-bottom: 10px; }
+        .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px; }
+        .producto { background: white; border-radius: 10px; padding: 15px; width: 150px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .producto h3 { margin: 10px 0; font-size: 1.1em; }
+        .precio { color: #8b4513; font-weight: bold; }
+        button { background-color: #d4a373; border: none; color: white; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        button:hover { background-color: #bc8a5f; }
+        #carrito-info { margin-top: 30px; padding: 15px; background: #faedcd; border-radius: 8px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🥖 Panadería El Trigo de Oro</h1>
+        <p>Calidad artesanal en cada bocado</p>
+    </header>
+
+    <div class="menu">
+        <div class="producto">
+            <h3>Pan Canilla</h3>
+            <p class="precio">$1.00</p>
+            <button onclick="comprar('Pan Canilla', 1.00)">Agregar</button>
+        </div>
+        <div class="producto">
+            <h3>Acemita</h3>
+            <p class="precio">$1.50</p>
+            <button onclick="comprar('Acemita', 1.50)">Agregar</button>
+        </div>
+        <div class="producto">
+            <h3>Pan de Jamón</h3>
+            <p class="precio">$12.00</p>
+            <button onclick="comprar('Pan de Jamón', 12.00)">Agregar</button>
+        </div>
+        <div class="producto">
+            <h3>Golfeado</h3>
+            <p class="precio">$2.00</p>
+            <button onclick="comprar('Golfeado', 2.00)">Agregar</button>
+        </div>
+        <div class="producto">
+            <h3>Pan Dulce</h3>
+            <p class="precio">$0.50</p>
+            <button onclick="comprar('Pan Dulce', 0.50)">Agregar</button>
+        </div>
+    </div>
+
+    <div id="carrito-info">
+        <h3>Tu pedido actual</h3>
+        <p id="detalle">No hay productos seleccionados</p>
+        <button id="btn-enviar" style="display:none;" onclick="enviarAApp()">Confirmar Compra en App</button>
+    </div>
+
+    <script>
+        let productoSeleccionado = "";
+        let precioSeleccionado = 0;
+
+        function comprar(nombre, precio) {
+            productoSeleccionado = nombre;
+            precioSeleccionado = precio;
+            document.getElementById('detalle').innerText = "Seleccionado: " + nombre + " ($" + precio + ")";
+            document.getElementById('btn-enviar').style.display = "inline-block";
+        }
+
+        function enviarAApp() {
+            // Esta función envía el dato a App Inventor usando la WebviewString
+            const mensaje = productoSeleccionado + "|" + precioSeleccionado;
+            if (window.AppInventor) {
+                window.AppInventor.setWebViewString(mensaje);
+            } else {
+                alert("Producto: " + mensaje + "\n(Esto se enviará a App Inventor)");
+            }
+        }
+    </script>
+</body>
+</html>
